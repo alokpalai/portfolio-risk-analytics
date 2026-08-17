@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Raw price data is downloaded fresh from Yahoo Finance, not tracked here.
+# See data/raw/README.md for the source and how to regenerate it.
+data/raw/*
+!data/raw/README.md
+
+# Local database build - regenerate with src/build_db.py
+*.db
+*.sqlite
+*.sqlite3
+
+# Power BI temp files
+~$*.pbix
+*.pbix.bak
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

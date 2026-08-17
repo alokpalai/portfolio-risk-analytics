@@ -1,0 +1,158 @@
+// DAX measures for the Portfolio Risk & Performance report.
+//
+// Paste these into Power BI Desktop one at a time (Modeling > New measure),
+// grouped the way BUILD_GUIDE.md lays out the pages.
+//
+// Two things every annualizing/covariance measure here depends on:
+//   - fact_portfolio_vs_benchmark is at daily grain, one row per trading
+//     day, so STDEV.P / COVARIANCE.P / PRODUCTX over it naturally respect
+//     whatever date range a slicer puts in filter context.
+//   - fact_holding_metrics and the three portfolio-summary scalars are
+//     precomputed once in src/analysis.py over the *whole* 5-year window.
+//     They do not re-annualize if you slice the date range — that's a
+//     conscious choice; see the note on Diversification Ratio below.
+
+
+// ===========================================================================
+// Portfolio performance (dynamic — recomputes over whatever dates are in
+// filter context)
+// ===========================================================================
+
+Trading Days = COUNTROWS ( fact_portfolio_vs_benchmark )
+
+Portfolio Growth =
+PRODUCTX ( fact_portfolio_vs_benchmark, 1 + fact_portfolio_vs_benchmark[portfolio_return] )
+
+Portfolio Ann Return =
+VAR Growth = [Portfolio Growth]
+VAR Days = [Trading Days]
+RETURN IF ( Days > 0, Growth ^ DIVIDE ( 252, Days ) - 1 )
+
+Portfolio Ann Volatility =
+STDEV.P ( fact_portfolio_vs_benchmark[portfolio_return] ) * SQRT ( 252 )
+
+Risk Free Rate =
+DIVIDE ( AVERAGE ( fact_risk_free[yield_pct] ), 100 )
+
+Portfolio Sharpe Ratio =
+DIVIDE ( [Portfolio Ann Return] - [Risk Free Rate], [Portfolio Ann Volatility] )
+
+Portfolio Downside Volatility =
+VAR DownsideReturns = FILTER ( fact_portfolio_vs_benchmark, fact_portfolio_vs_benchmark[portfolio_return] < 0 )
+RETURN STDEVX.P ( DownsideReturns, fact_portfolio_vs_benchmark[portfolio_return] ) * SQRT ( 252 )
+
+Portfolio Sortino Ratio =
+DIVIDE ( [Portfolio Ann Return] - [Risk Free Rate], [Portfolio Downside Volatility] )
+
+Portfolio Max Drawdown =
+MIN ( fact_portfolio_vs_benchmark[portfolio_drawdown] )
+
+Portfolio Beta =
+DIVIDE (
+    COVARIANCE.P ( fact_portfolio_vs_benchmark[portfolio_return], fact_portfolio_vs_benchmark[benchmark_return] ),
+    VAR.P ( fact_portfolio_vs_benchmark[benchmark_return] )
+)
+
+Portfolio VaR 95 (1-day) =
+-PERCENTILE.INC ( fact_portfolio_vs_benchmark[portfolio_return], 0.05 )
+
+Portfolio VaR 99 (1-day) =
+-PERCENTILE.INC ( fact_portfolio_vs_benchmark[portfolio_return], 0.01 )
+
+Portfolio Cumulative Return =
+CALCULATE (
+    AVERAGE ( fact_portfolio_vs_benchmark[portfolio_cumulative_return] ),
+    LASTDATE ( fact_portfolio_vs_benchmark[date] )
+)
+
+
+// ===========================================================================
+// Benchmark (S&P 500) — same shape as the portfolio measures above, so a
+// slicer moves both together on the same visual.
+// ===========================================================================
+
+Benchmark Growth =
+PRODUCTX ( fact_portfolio_vs_benchmark, 1 + fact_portfolio_vs_benchmark[benchmark_return] )
+
+Benchmark Ann Return =
+VAR Growth = [Benchmark Growth]
+VAR Days = [Trading Days]
+RETURN IF ( Days > 0, Growth ^ DIVIDE ( 252, Days ) - 1 )
+
+Benchmark Ann Volatility =
+STDEV.P ( fact_portfolio_vs_benchmark[benchmark_return] ) * SQRT ( 252 )
+
+Benchmark Sharpe Ratio =
+DIVIDE ( [Benchmark Ann Return] - [Risk Free Rate], [Benchmark Ann Volatility] )
+
+Benchmark Max Drawdown =
+MIN ( fact_portfolio_vs_benchmark[benchmark_drawdown] )
+
+Benchmark Cumulative Return =
+CALCULATE (
+    AVERAGE ( fact_portfolio_vs_benchmark[benchmark_cumulative_return] ),
+    LASTDATE ( fact_portfolio_vs_benchmark[date] )
+)
+
+
+// ===========================================================================
+// Per-holding metrics — read straight from fact_holding_metrics (already
+// annualized in Python over the full window). These are display wrappers,
+// not aggregations: filter to one ticker via a slicer or a table row context
+// and AVERAGE just passes the single value through.
+// ===========================================================================
+
+Holding Ann Return = AVERAGE ( fact_holding_metrics[annualized_return] )
+Holding Ann Volatility = AVERAGE ( fact_holding_metrics[annualized_volatility] )
+Holding Sharpe Ratio = AVERAGE ( fact_holding_metrics[sharpe_ratio] )
+Holding Sortino Ratio = AVERAGE ( fact_holding_metrics[sortino_ratio] )
+Holding Max Drawdown = AVERAGE ( fact_holding_metrics[max_drawdown] )
+Holding Beta = AVERAGE ( fact_holding_metrics[beta_vs_sp500] )
+Holding Weight = AVERAGE ( fact_holding_metrics[weight] )
+
+
+// ===========================================================================
+// Diversification — Effective N and avg pairwise correlation recompute live
+// off dim_asset / fact_correlation_matrix. Diversification Ratio compares a
+// live weighted-average holding volatility against the PORTFOLIO row in
+// fact_holding_metrics, which is fixed to the full 5-year window — so this
+// one measure will look inconsistent if you slice the date range without
+// also re-running analysis.py. Label it on the page as "full period".
+// ===========================================================================
+
+Effective N Assets =
+DIVIDE ( 1, SUMX ( dim_asset, dim_asset[weight] ^ 2 ) )
+
+Avg Pairwise Correlation =
+AVERAGEX (
+    FILTER (
+        fact_correlation_matrix,
+        fact_correlation_matrix[ticker_a] <> fact_correlation_matrix[ticker_b]
+            && fact_correlation_matrix[ticker_a] <> "^GSPC"
+            && fact_correlation_matrix[ticker_b] <> "^GSPC"
+    ),
+    fact_correlation_matrix[correlation]
+)
+
+Diversification Ratio (full period) =
+VAR WeightedAvgVol =
+    SUMX (
+        FILTER ( fact_holding_metrics, fact_holding_metrics[ticker] <> "PORTFOLIO" && fact_holding_metrics[ticker] <> "^GSPC" ),
+        fact_holding_metrics[weight] * fact_holding_metrics[annualized_volatility]
+    )
+VAR PortfolioVol =
+    CALCULATE ( AVERAGE ( fact_holding_metrics[annualized_volatility] ), fact_holding_metrics[ticker] = "PORTFOLIO" )
+RETURN
+    DIVIDE ( WeightedAvgVol, PortfolioVol )
+
+
+// ===========================================================================
+// Formatting helpers for cards
+// ===========================================================================
+
+KPI Sharpe Label =
+"Sharpe " & FORMAT ( [Portfolio Sharpe Ratio], "0.00" ) &
+"  (S&P 500 " & FORMAT ( [Benchmark Sharpe Ratio], "0.00" ) & ")"
+
+KPI Drawdown Label =
+FORMAT ( [Portfolio Max Drawdown], "0.0%" ) & " from peak, worst point in window"

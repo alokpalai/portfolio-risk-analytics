@@ -1,0 +1,12 @@
+ticker,sector,weight,is_benchmark
+AAPL,Technology,0.12,0
+MSFT,Technology,0.12,0
+GOOGL,Communication Services,0.1,0
+JNJ,Healthcare,0.1,0
+JPM,Financials,0.1,0
+XOM,Energy,0.08,0
+PG,Consumer Staples,0.08,0
+HON,Industrials,0.08,0
+BND,Fixed Income,0.15,0
+GLD,Commodities,0.07,0
+^GSPC,Benchmark,0.0,1

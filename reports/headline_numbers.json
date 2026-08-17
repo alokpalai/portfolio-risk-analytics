@@ -1,0 +1,150 @@
+{
+  "window": {
+    "start_date": "2021-08-18",
+    "end_date": "2026-08-17",
+    "trading_days": 1254
+  },
+  "risk_free_rate_annualized": 0.0365943585550227,
+  "portfolio": {
+    "annualized_return": 0.14276829384000944,
+    "annualized_volatility": 0.12436051068200155,
+    "sharpe_ratio": 0.8537592416010646,
+    "sortino_ratio": 1.213518169064844,
+    "max_drawdown": -0.16774451829465498,
+    "beta_vs_sp500": 0.6536064732834047,
+    "var_95_1day_historical": 0.012165136937131458,
+    "var_99_1day_historical": 0.021117040176274637,
+    "var_95_1day_parametric": 0.012319202682284633,
+    "diversification_ratio": 1.7485172536183036,
+    "effective_n_assets": 9.487666034155597,
+    "avg_pairwise_correlation": 0.1950732319922647
+  },
+  "benchmark_sp500": {
+    "annualized_return": 0.11821217809583962,
+    "annualized_volatility": 0.17040591703683083,
+    "sharpe_ratio": 0.4789611825695957,
+    "max_drawdown": -0.2542509661923026
+  },
+  "holdings": [
+    {
+      "ticker": "BND",
+      "sector": "Fixed Income",
+      "weight": 0.15,
+      "annualized_return": -0.003066522203955202,
+      "annualized_volatility": 0.06029426439152815,
+      "sharpe_ratio": -0.6577886165329946,
+      "sortino_ratio": -1.041068826996573,
+      "max_drawdown": -0.17814912511033132,
+      "beta_vs_sp500": 0.07434429914688848,
+      "var_95_1day_historical": 0.006157934145930975
+    },
+    {
+      "ticker": "AAPL",
+      "sector": "Technology",
+      "weight": 0.12,
+      "annualized_return": 0.1584862951970194,
+      "annualized_volatility": 0.28047439369589156,
+      "sharpe_ratio": 0.4345920318635569,
+      "sortino_ratio": 0.6261398056638469,
+      "max_drawdown": -0.33360515711604577,
+      "beta_vs_sp500": 1.1915431283575273,
+      "var_95_1day_historical": 0.027404750924431676
+    },
+    {
+      "ticker": "MSFT",
+      "sector": "Technology",
+      "weight": 0.12,
+      "annualized_return": 0.11306099506795575,
+      "annualized_volatility": 0.28174731015947385,
+      "sharpe_ratio": 0.2714014784015209,
+      "sortino_ratio": 0.4081830934386829,
+      "max_drawdown": -0.37148480240214377,
+      "beta_vs_sp500": 1.1477933448381625,
+      "var_95_1day_historical": 0.026978956839991977
+    },
+    {
+      "ticker": "GOOGL",
+      "sector": "Communication Services",
+      "weight": 0.1,
+      "annualized_return": 0.20561067212029482,
+      "annualized_volatility": 0.3211590723076396,
+      "sharpe_ratio": 0.5262697776240015,
+      "sortino_ratio": 0.7910536869679865,
+      "max_drawdown": -0.44320047678606067,
+      "beta_vs_sp500": 1.2661212681772587,
+      "var_95_1day_historical": 0.030755147884547026
+    },
+    {
+      "ticker": "JPM",
+      "sector": "Financials",
+      "weight": 0.1,
+      "annualized_return": 0.21379830294042534,
+      "annualized_volatility": 0.24412405793937034,
+      "sharpe_ratio": 0.7258766132316722,
+      "sortino_ratio": 1.0108175676641644,
+      "max_drawdown": -0.3877159552934505,
+      "beta_vs_sp500": 0.8862325149743501,
+      "var_95_1day_historical": 0.023953431502999726
+    },
+    {
+      "ticker": "JNJ",
+      "sector": "Healthcare",
+      "weight": 0.1,
+      "annualized_return": 0.10981331417240159,
+      "annualized_volatility": 0.17467401892876774,
+      "sharpe_ratio": 0.4191748496222421,
+      "sortino_ratio": 0.6334710445008894,
+      "max_drawdown": -0.18411652897018704,
+      "beta_vs_sp500": 0.1642032212991012,
+      "var_95_1day_historical": 0.01643809606033826
+    },
+    {
+      "ticker": "XOM",
+      "sector": "Energy",
+      "weight": 0.08,
+      "annualized_return": 0.2822177264766421,
+      "annualized_volatility": 0.26708172599863494,
+      "sharpe_ratio": 0.9196562101102896,
+      "sortino_ratio": 1.353330975176418,
+      "max_drawdown": -0.20508664789341546,
+      "beta_vs_sp500": 0.40943893372592,
+      "var_95_1day_historical": 0.026592209010610334
+    },
+    {
+      "ticker": "PG",
+      "sector": "Consumer Staples",
+      "weight": 0.08,
+      "annualized_return": 0.02319361778323925,
+      "annualized_volatility": 0.18107536117479178,
+      "sharpe_ratio": -0.07400642851043514,
+      "sortino_ratio": -0.10351189361133886,
+      "max_drawdown": -0.23772443865353,
+      "beta_vs_sp500": 0.2902167280151636,
+      "var_95_1day_historical": 0.017786702951794773
+    },
+    {
+      "ticker": "HON",
+      "sector": "Industrials",
+      "weight": 0.08,
+      "annualized_return": 0.02095812295238142,
+      "annualized_volatility": 0.2261520546380501,
+      "sharpe_ratio": -0.06914036499764122,
+      "sortino_ratio": -0.09689597565531038,
+      "max_drawdown": -0.265550381301928,
+      "beta_vs_sp500": 0.7839156420151528,
+      "var_95_1day_historical": 0.021254134574228322
+    },
+    {
+      "ticker": "GLD",
+      "sector": "Commodities",
+      "weight": 0.07,
+      "annualized_return": 0.19506299611898226,
+      "annualized_volatility": 0.18564726017705754,
+      "sharpe_ratio": 0.8536007340632074,
+      "sortino_ratio": 1.1222639537066925,
+      "max_drawdown": -0.2640451785702964,
+      "beta_vs_sp500": 0.16275781260455405,
+      "var_95_1day_historical": 0.01794943657354554
+    }
+  ]
+}

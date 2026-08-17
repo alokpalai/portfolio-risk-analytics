@@ -1,0 +1,11 @@
+ticker,sector,weight
+BND,Fixed Income,0.15
+AAPL,Technology,0.12
+MSFT,Technology,0.12
+GOOGL,Communication Services,0.1
+JNJ,Healthcare,0.1
+JPM,Financials,0.1
+XOM,Energy,0.08
+PG,Consumer Staples,0.08
+HON,Industrials,0.08
+GLD,Commodities,0.07

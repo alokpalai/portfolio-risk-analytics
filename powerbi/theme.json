@@ -1,0 +1,35 @@
+{
+  "name": "Portfolio Risk Analytics",
+  "dataColors": [
+    "#2C6E9B",
+    "#E08E45",
+    "#4FA893",
+    "#D66C6C",
+    "#8B6BAE",
+    "#C9A227",
+    "#5B8C5A",
+    "#B0567C",
+    "#6E7DAB",
+    "#A65D3B"
+  ],
+  "good": "#4FA893",
+  "neutral": "#C9A227",
+  "bad": "#D66C6C",
+  "background": "#FFFFFF",
+  "foreground": "#1F2933",
+  "tableAccent": "#2C6E9B",
+  "textClasses": {
+    "callout": { "fontSize": 32, "color": "#1F2933" },
+    "title": { "fontSize": 14, "color": "#1F2933", "fontFace": "Segoe UI Semibold" },
+    "header": { "fontSize": 12, "color": "#52606D", "fontFace": "Segoe UI" },
+    "label": { "fontSize": 10, "color": "#1F2933", "fontFace": "Segoe UI" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": false }],
+        "border": [{ "show": false }]
+      }
+    }
+  }
+}
